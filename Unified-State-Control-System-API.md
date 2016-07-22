@@ -83,3 +83,7 @@ One can emit director message from within a stock touchscreen app that comes wit
 Above scenario is shown on below image:
 
 ![smooth transitions](https://github.com/EndPointCorp/lg_ros_nodes/blob/master/interactivespaces_msgs/example_messages/images/smooth_transitions.png?raw=true)
+
+In order to benefit from smooth transitions, USCS message has to have following attributes:
+
+- each `window` that should get preloaded in the background needs to have an `activity_config:preload` attribute set to true - otherwise it won't be preloaded in the background
