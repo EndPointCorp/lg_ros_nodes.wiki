@@ -45,42 +45,41 @@ All messages have following structure and below attributes are static (e.g. they
 - each `window` has a `presentation_viewport` which is a portion of Xorg virtual desktop - coordinates are always expressed relative to viewport
 - `presentation_viewport` or `viewport` is a portion of Xorg desktop defined by `width`x`height`+`x_offset`+`y_offset`
 
-For example, the `osm1 center two browsers` scene (two browsers on the `center` viewport) in [this movie](https://www.youtube.com/watch?v=JXv9C2EuT8o) is defined by following `USCS` message
+### Example messages
 
-```
-type: json
-message: {
-  "description": "pweigbwijofbe",
-  "duration": 300,
-  "name": "osm1 center two browsers",
-  "resource_uri": "/director_api/scene/47a98f4a-96c8-4d7c-9f51-cc388ba40ce4__osm1-center-two-browsers/",
-  "slug": "47a98f4a-96c8-4d7c-9f51-cc388ba40ce4__osm1-center-two-browsers",
-  "windows": [
-    {
-      "activity": "browser",
-      "activity_config": {},
-      "assets": [
-        "http://osm.me/window_redy_ros_callback/?timeout=2&rosbridge_secure=0&rosbridge_host=localhost&rosbridge_port=9090&color=red"
-      ],
-      "height": 463,
-      "presentation_viewport": "center",
-      "width": 872,
-      "x_coord": 93,
-      "y_coord": 1091
-    },
-    {
-      "activity": "browser",
-      "activity_config": {},
-      "assets": [
-        "http://osm.me/window_redy_ros_callback/?timeout=2&rosbridge_secure=0&rosbridge_host=localhost&rosbridge_port=9090&color=blue"
-      ],
-      "height": 863,
-      "presentation_viewport": "center",
-      "width": 888,
-      "x_coord": 83,
-      "y_coord": 106
-    }
-  ]
-}
+- [one browser](https://raw.githubusercontent.com/EndPointCorp/lg_ros_nodes/master/interactivespaces_msgs/example_messages/browser_center.json) placed on the center screen
+![browser center](https://raw.githubusercontent.com/EndPointCorp/lg_ros_nodes/master/interactivespaces_msgs/example_messages/images/browser_center.jpg)
+- [browser on the center and browser on the right](https://raw.githubusercontent.com/EndPointCorp/lg_ros_nodes/master/interactivespaces_msgs/example_messages/browser_center_browser_right.json)
+![browser on center screen and browser on the right screen](https://github.com/EndPointCorp/lg_ros_nodes/blob/master/interactivespaces_msgs/example_messages/images/browser_center_browser_right.jpg?raw=true)
+- [three browsers covering all viewports](https://raw.githubusercontent.com/EndPointCorp/lg_ros_nodes/master/interactivespaces_msgs/example_messages/three_browsers_full.json)
+![three browsers full](https://github.com/EndPointCorp/lg_ros_nodes/blob/master/interactivespaces_msgs/example_messages/images/three_browsers_full.jpg?raw=true)
+- [two browsers on central screen](https://raw.githubusercontent.com/EndPointCorp/lg_ros_nodes/master/interactivespaces_msgs/example_messages/center_two_browsers.json)
+![two browsers on the center screen](https://github.com/EndPointCorp/lg_ros_nodes/blob/master/interactivespaces_msgs/example_messages/images/two_browsers_center.jpg?raw=true)
 
-```
+Above setup consists of two linux boxes (called `display nodes`): `42-a` and `42-b`.
+
+### Viewports
+
+Viewports are an abstraction layer over physical machines and their Xorg offsets. They notion of `viewport` is created so displaying content on screens can be defined in more human readable format. For example: in order to display a `100` by `100` image on the center screen, one would have to prepare a message with geometry of `100x100+2470+490`. To simplify these numbers, you can use offsets relative to `viewports`. So with following viewports:
+
+- touchscreen: 1920x1080+0+0
+- left_one: 1080x1920+0+0
+- center: 1080x1920+1920+0
+- right_one: 1080x1920+1080+0
+
+to display a window on center screen one will have to emit message containing window with attributes of `"presentation_viewport": "center"` and `width: 100, height: 100, x_coord:490, y_coord: 910` attributes.
+
+## Preloading applications and developing launchers
+
+One can emit director message from within a stock touchscreen app that comes with Liquid Galaxy or write their own application. Preloading mechanism satisifes following scenario:
+
+- user is presented with a menu
+- user browses thru experiences
+- user chooses an experience on the touchscreen
+- touchscreen turns into `loading` state
+- chosen experience is being preloaded in the background while previous experience is still present on the touchscreen
+- once new experience has been preloaded in the background, `readiness` ROS message is sent back to the launcher so it can stop showing `loading` state and progress to `loaded`. In the same time, old experience turns into `HIDDEN` state to be destroyed in the background and new experience is shown on the screens (`VISIBLE` state)
+
+Above scenario is shown on below image:
+
+![smooth transitions](https://github.com/EndPointCorp/lg_ros_nodes/blob/master/interactivespaces_msgs/example_messages/images/smooth_transitions.png?raw=true)
