@@ -69,7 +69,7 @@ Viewports are an abstraction layer over physical machines and their Xorg offsets
 
 to display a window on center screen one will have to emit message containing window with attributes of `"presentation_viewport": "center"` and `width: 100, height: 100, x_coord:490, y_coord: 910` attributes.
 
-## Preloading applications and developing launchers
+## Preloading
 
 One can emit director message from within a stock touchscreen app that comes with Liquid Galaxy or write their own application. Preloading mechanism satisifes following scenario:
 
