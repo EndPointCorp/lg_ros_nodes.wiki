@@ -94,7 +94,3 @@ window.postMessage({ type: "DIRECTOR_WINDOW_READY" }, "*");
 ```
 it's documented in the [ros_window_ready README file](https://github.com/EndPointCorp/lg_ros_nodes/tree/02f496d3dcc7be33780c769469c760f5efea9a96/lg_common/src/lg_common/extensions/ros_window_ready#smooth-transitions-extensions)
 
-
-By default, if director scene message contains 
-
-- each `window` that should get preloaded in the background needs to have an `activity_config:preload` attribute set to true - otherwise it won't be preloaded in the background
