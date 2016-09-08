@@ -71,7 +71,7 @@ to display a window on center screen one will have to emit message containing wi
 
 ## Preloading
 
-One can emit director message from within a stock touchscreen app that comes with Liquid Galaxy or write their own application. Preloading mechanism satisifes following scenario:
+Preloading mechanism follows the scenario:
 
 - user is presented with a menu
 - user browses thru experiences
@@ -84,6 +84,17 @@ Above scenario is shown on below image:
 
 ![smooth transitions](https://github.com/EndPointCorp/lg_ros_nodes/blob/master/interactivespaces_msgs/example_messages/images/smooth_transitions.png?raw=true)
 
-In order to benefit from smooth transitions, USCS message has to have following attributes:
+### Enabling preloading in USCS message
+
+There exist two ways to decide on when application should be shown on the screen (e.g. send `Ready` ROS message upon acquiring "readiness"):
+- by default, if `preload: true` is set, application will set its `Ready` message upon `onDomReady`. To enable such readiness, you must set [preload attribute](https://github.com/EndPointCorp/lg_ros_nodes/blob/02f496d3dcc7be33780c769469c760f5efea9a96/lg_common/src/lg_common/interactive_messages_factory.py#L423-L4)
+- if onDomReady is not viable, one can decide when to send the message by setting [custom_preload_event](https://github.com/EndPointCorp/lg_ros_nodes/blob/02f496d3dcc7be33780c769469c760f5efea9a96/lg_common/src/lg_common/interactive_messages_factory.py#L462-L465) to `true` and modifying the application to send the custom event with following code:
+```js
+window.postMessage({ type: "DIRECTOR_WINDOW_READY" }, "*");
+```
+it's documented in the [ros_window_ready README file](https://github.com/EndPointCorp/lg_ros_nodes/tree/02f496d3dcc7be33780c769469c760f5efea9a96/lg_common/src/lg_common/extensions/ros_window_ready#smooth-transitions-extensions)
+
+
+By default, if director scene message contains 
 
 - each `window` that should get preloaded in the background needs to have an `activity_config:preload` attribute set to true - otherwise it won't be preloaded in the background
